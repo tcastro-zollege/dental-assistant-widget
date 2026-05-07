@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Redirect /api/bls-data → Netlify Function (frontend calls same URL)
+[[redirects]]
+  from   = "/api/bls-data"
+  to     = "/.netlify/functions/bls-data"
+  status = 200
+
+# SPA fallback — all routes serve index.html
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

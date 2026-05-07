@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HubSpot form overrides ─────────────────────────── */
+
+.hs-form-wrapper .hs-form {
+  display: block;
+}
+
+/* Spacing between visible rows — margin-bottom is not affected by zero-height siblings */
+.hs-form-wrapper .hs-form > fieldset:not([style*="display:none"]),
+.hs-form-wrapper .hs-form > .hs-submit {
+  margin-bottom: 16px;
+}
+
+.hs-form-wrapper .hs-form > fieldset:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Remove default fieldset chrome */
+.hs-form-wrapper fieldset {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Hide fields that wrap hidden inputs (they still render a container) */
+.hs-form-wrapper .hs-form-field:has(input[type="hidden"]) {
+  display: none !important;
+}
+
+/* Visible field rows */
+.hs-form-wrapper .hs-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Field labels */
+.hs-form-wrapper .hs-form-field > label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #4b5563 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.hs-form-wrapper .hs-form-required {
+  color: #3b5bdb !important;
+  margin-left: 2px;
+}
+
+/* Text inputs */
+.hs-form-wrapper .hs-input,
+.hs-form-wrapper input[type="text"],
+.hs-form-wrapper input[type="email"],
+.hs-form-wrapper input[type="tel"],
+.hs-form-wrapper input[type="number"] {
+  width: 100% !important;
+  border: 1.5px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  color: #111827 !important;
+  background: #fff !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+  outline: none !important;
+  font-family: inherit !important;
+}
+
+.hs-form-wrapper .hs-input:focus,
+.hs-form-wrapper input[type="text"]:focus,
+.hs-form-wrapper input[type="email"]:focus {
+  border-color: #3b5bdb !important;
+  box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.12) !important;
+}
+
+.hs-form-wrapper .hs-input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Two-column fieldset layout */
+.hs-form-wrapper .form-columns-2 {
+  display: flex !important;
+  gap: 12px !important;
+}
+
+.hs-form-wrapper .form-columns-2 .hs-form-field {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+/* TCPA consent checkbox */
+.hs-form-wrapper .hs-lead_consent {
+  background: #f8faff;
+  border: 1px solid #e0e7ff;
+  border-radius: 12px;
+  padding: 12px !important;
+}
+
+.hs-form-wrapper .hs-lead_consent > label {
+  display: none !important; /* hide redundant "Lead Consent" label */
+}
+
+.hs-form-wrapper .hs-form-booleancheckbox-display {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  cursor: pointer;
+}
+
+.hs-form-wrapper .hs-form-booleancheckbox-display input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  margin-top: 2px !important;
+  border-radius: 4px !important;
+  accent-color: #3b5bdb;
+  cursor: pointer;
+  border: 1.5px solid #c7d2fe !important;
+}
+
+.hs-form-wrapper .hs-form-booleancheckbox-display span {
+  font-size: 11px !important;
+  color: #6b7280 !important;
+  line-height: 1.5 !important;
+}
+
+/* Error messages */
+.hs-form-wrapper .hs-error-msgs {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 3px 0 0 !important;
+}
+
+.hs-form-wrapper .hs-error-msgs li label {
+  color: #ef4444 !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+/* Submit button */
+.hs-form-wrapper .hs-submit {
+  margin-top: 4px !important;
+}
+
+.hs-form-wrapper .hs-submit .hs-button,
+.hs-form-wrapper input[type="submit"] {
+  width: 100% !important;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b5bdb 100%) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 13px 20px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  cursor: pointer !important;
+  transition: opacity 0.15s !important;
+  font-family: inherit !important;
+  letter-spacing: 0.01em !important;
+}
+
+.hs-form-wrapper .hs-submit .hs-button:hover,
+.hs-form-wrapper input[type="submit"]:hover {
+  opacity: 0.9 !important;
+}
+
+/* Hide HubSpot cookie/GDPR subscription block that appears below checkbox */
+.hs-form-wrapper .hs-dependent-field,
+.hs-form-wrapper .legal-consent-container ~ div,
+.hs-form-wrapper [class*="subscription-type"],
+.hs-form-wrapper .hs-richtext {
+  display: none !important;
+}

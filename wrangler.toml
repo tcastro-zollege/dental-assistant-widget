@@ -1,0 +1,5 @@
+name = "dental-assistant-widget"
+compatibility_date = "2024-01-01"
+
+[env.production]
+name = "dental-assistant-widget"
